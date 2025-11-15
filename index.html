@@ -1,0 +1,49 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Emotion Detection (Transformer)</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <div class="container">
+    <h1>AI-Based Emotion Recognition (Transformer)</h1>
+
+    <form method="POST" action="/predict">
+      <textarea name="text" placeholder="Type a tweet, message, or review..." required>{{ text or "" }}</textarea>
+      <button type="submit">Analyze Emotion</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if predicted_label %}
+      <div class="result-card">
+        <h2>Top Prediction</h2>
+        <p class="top">{{ predicted_label }} — {{ predicted_score }}%</p>
+
+        <h3>All label probabilities</h3>
+        <table>
+          <thead><tr><th>Emotion</th><th>Probability (%)</th></tr></thead>
+          <tbody>
+            {% for r in display_results %}
+            <tr>
+              <td>{{ r.label }}</td>
+              <td>{{ r.score }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    <div class="info">
+      <p>Model: <strong>j-hartmann/emotion-english-distilroberta-base</strong></p>
+      <p>Tip: Try different short sentences like "I'm thrilled", "I feel anxious", or "That's ridiculous".</p>
+    </div>
+  </div>
+</body>
+</html>
